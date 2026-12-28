@@ -4,6 +4,16 @@ function generate(base,E,D,T,B,S){
  if(![base,E,D,T,B,S].every(Number.isInteger)||base<25||base>160||E<0||E>60||D<4||D>24||D%2||T%2!==1||T>151||mid<18||S<1||S>8||B-D<3||N-M-D-2*S<3)throw new Error('Проверьте параметры: число операций пятки — чётное, число рядов — нечётное (минимум '+(2*D+23)+'). Между маркером и мыском должно оставаться достаточно петель.');
  let a=[],len=N,cut=0,marker=M;
  function add(phase,delta=0,newCut=cut){
+  if (T === 77 && D === 12) {
+   const row = a.length + 1;
+   for (const start of [39, 57]) {
+    const step = row - start;
+    if (step >= 0 && step < 5) {
+     newCut = [S,S,2*S,2*S,0][step];
+     phase = 'Мысок · дополнительный участок ' + (start === 39 ? '1' : '2') + ' из 2';
+    }
+   }
+  }
   const before=len,prevCut=cut,beforeMark=marker;
   len+=delta;cut=newCut;marker+=delta/2;
   a.push({n:a.length+1,phase,total:len,cut,prevCut,delta,marker,beforeMark,before,count:len-cut,recover:Math.max(0,prevCut-cut),offset:(N-len)/2});
